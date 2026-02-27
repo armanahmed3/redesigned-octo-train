@@ -3,3 +3,4 @@ pandas
 email-validator
 APScheduler
 openpyxl
+streamlit-autorefresh
