@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency Email Studio - Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  
+  <div class="container">
+    <aside class="sidebar card">
+      <h2>Email Studio.</h2>
+      <nav>
+        <ul>
+          <li><a href="#" data-target="dashboard" class="active">Dashboard</a></li>
+          <li><a href="#" data-target="leads">Leads & Uploads</a></li>
+          <li><a href="#" data-target="templates">Templates</a></li>
+          <li><a href="#" data-target="smtp">SMTP Management</a></li>
+          <li><a href="#" data-target="campaigns">Campaigns & Scheduler</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      
+      <!-- DASHBOARD PANEL -->
+      <section id="dashboard" class="panel active">
+        <h1 style="margin-bottom: 2rem;">Overview</h1>
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <h3 id="stat-campaigns">0</h3>
+            <p>Active Campaigns</p>
+          </div>
+          <div class="stat-card card">
+            <h3 id="stat-leads">0</h3>
+            <p>Lists Uploaded</p>
+          </div>
+          <div class="stat-card card">
+            <h3 id="stat-smtp">0</h3>
+            <p>SMTP Servers</p>
+          </div>
+          <div class="stat-card card">
+            <h3 id="stat-templates">0</h3>
+            <p>Templates</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADS PANEL -->
+      <section id="leads" class="panel">
+        <h1 style="margin-bottom: 2rem;">Upload & Clean Leads</h1>
+        <div class="card">
+          <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+            Upload your raw leads (CSV or Excel). Our system automatically removes invalid, fake, and duplicate emails to protect your sender reputation.
+          </p>
+          <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" style="margin-bottom: 1rem;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h3>Click to Upload or Drag & Drop</h3>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;">Supports .csv, .xlsx</p>
+            <input type="file" id="file-input" accept=".csv, .xlsx">
+          </div>
+          
+          <div id="upload-results"></div>
+        </div>
+
+        <div class="card">
+          <h3>Your Lead Lists</h3>
+          <table id="lists-table">
+            <thead>
+              <tr>
+                <th>List ID</th>
+                <th>Cleaned Emails Count</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TEMPLATES PANEL -->
+      <section id="templates" class="panel">
+        <h1 style="margin-bottom: 2rem;">Sales Templates</h1>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3>Create New Template</h3>
+          <form id="template-form" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label>Template Name</label>
+              <input type="text" id="tpl-name" class="form-control" placeholder="e.g. SEO Offer 1" required>
+            </div>
+            <div class="form-group">
+              <label>Subject Line</label>
+              <input type="text" id="tpl-subject" class="form-control" placeholder="Increase your traffic by 200%" required>
+            </div>
+            <div class="form-group">
+              <label>Body (HTML Allowed)</label>
+              <textarea id="tpl-body" class="form-control" rows="6" placeholder="<p>Hi there...</p>" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Template</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Available Templates</h3>
+          <table id="templates-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SMTP PANEL -->
+      <section id="smtp" class="panel">
+        <h1 style="margin-bottom: 2rem;">SMTP Rotation & Management</h1>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3>Add SMTP Server</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Add multiple SMTP accounts. The system will rotate through them to avoid bans when sending thousands of emails.</p>
+          <form id="smtp-form">
+            <div class="stats-grid" style="gap: 1rem; margin-bottom: 0;">
+              <div class="form-group">
+                <label>Host</label>
+                <input type="text" id="smtp-host" class="form-control" placeholder="smtp.gmail.com" required>
+              </div>
+              <div class="form-group">
+                <label>Port</label>
+                <input type="number" id="smtp-port" class="form-control" placeholder="587" value="587" required>
+              </div>
+            </div>
+            <div class="stats-grid" style="gap: 1rem; margin-bottom: 0;">
+              <div class="form-group">
+                <label>Username / Email</label>
+                <input type="text" id="smtp-user" class="form-control" placeholder="user@domain.com" required>
+              </div>
+              <div class="form-group">
+                <label>Password / App Password</label>
+                <input type="password" id="smtp-pass" class="form-control" required>
+              </div>
+            </div>
+            <div class="stats-grid" style="gap: 1rem; margin-bottom: 0;">
+              <div class="form-group">
+                <label>From Email</label>
+                <input type="text" id="smtp-from-email" class="form-control" placeholder="sales@myagency.com">
+              </div>
+              <div class="form-group">
+                <label>From Name</label>
+                <input type="text" id="smtp-from-name" class="form-control" placeholder="John Doe">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Add SMTP</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Active SMTPs</h3>
+          <table id="smtp-table">
+            <thead>
+              <tr>
+                <th>Host</th>
+                <th>Username</th>
+                <th>From</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CAMPAIGNS PANEL -->
+      <section id="campaigns" class="panel">
+        <h1 style="margin-bottom: 2rem;">Launch & Schedule Campaigns</h1>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+          <h3>Create Campaign</h3>
+          <form id="campaign-form" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label>Campaign Name</label>
+              <input type="text" id="camp-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Select Lead List</label>
+              <select id="camp-list" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label>Select Template</label>
+              <select id="camp-template" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label>Select SMTPs to use (Multiple allowed, hold CTRL)</label>
+              <select id="camp-smtps" class="form-control" multiple required style="height: 100px;"></select>
+            </div>
+            <div class="form-group">
+              <label>Schedule Time (Optional - Leave blank to send immediately)</label>
+              <input type="datetime-local" id="camp-time" class="form-control">
+              <small style="color: var(--text-muted); display:block; margin-top:5px;">Timezone is local. App checks every minute.</small>
+            </div>
+            <button type="submit" class="btn btn-primary">Launch Campaign</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Campaigns</h3>
+          <table id="campaigns-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Sent / Failed</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+    "smtps": [
+        {
+            "id": "bb026879-9c1c-4c67-80d0-3cf296ee7aae",
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "user": "titechagency@gmail.com",
+            "pass": "geihzozjgzxwjxzm",
+            "from_email": "titechagency@gmail.com",
+            "from_name": "Arman Ahmed"
+        }
+    ],
+    "templates": [
+        {
+            "id": "32d26f75-e6c3-4839-b784-8139a1232538",
+            "name": "Social Media Marketing Promo",
+            "subject": "Boost Your Brand with Next-Gen Social Media Management",
+            "body": "Hi there,\n\nIs your agency struggling to make an impact on social media? We have the perfect solution for you.\nOur premium Social Media Marketing services are designed to increase engagement, drive traffic, and boost your sales efficiently.\nReply to this email to get a free audit of your social accounts!\n\nBest Regards,\nDigital Services Team"
+        },
+        {
+            "id": "ea5c352f-9100-43e7-8d5d-6f5adaa134fa",
+            "name": "SEO Domination",
+            "subject": "Rank #1 on Google and Multiply Your Traffic",
+            "body": "Hello,\n\nOver 90% of online experiences begin with a search engine. Are your customers finding YOU or your competitors?\nOur expert SEO services provide top-tier on-page and off-page optimization that guarantees growth.\nLet's schedule a 15-minute quick call to discuss your growth potential.\n\nBest Regards,\nDigital Services Team"
+        },
+        {
+            "id": "d268ede9-8ac4-4f4f-a607-befe92030683",
+            "name": "Web Development Offer",
+            "subject": "Upgrade Your Website - Fast, Modern, and Responsive",
+            "body": "Hi,\n\nIf your website is slow, outdated, or not mobile-friendly, you are losing customers.\nWe build highly performant, visually stunning web applications tailored specifically for agencies.\nLet's build something great together. Reply for a custom quote.\n\nBest Regards,\nDigital Services Team"
+        }
+    ],
+    "lists": {
+        "a6e19cc6-b2f2-4073-8762-ae14b937d703": {
+            "name": "cleaned_Leads_Real_State_Alabama_USA_20260123_230554.csv",
+            "emails": [
+                "mdark@realtysouth.com",
+                "eben@eyebytes.com",
+                "info@lanmacrealty.net",
+                "info@tuttland.com",
+                "info@amandahoward.com",
+                "darrenmcgilberry@bellsouth.net",
+                "Jessica@yourrealestatefam.com",
+                "Alabama-Gulf-Coast-Properties-logo@2x.jpg",
+                "cathygriffeth@gmail.com",
+                "info@nationalland.com",
+                "alyson.localrealty@gmail.com",
+                "support@citysnap.com",
+                "millercompanyrealestate@gmail.com",
+                "acuffweekleygroup@gmail.com",
+                "stacie@thetalonsgroup.com"
+            ]
+        }
+    },
+    "campaigns": [
+        {
+            "id": "dfd932f2-3ce8-400e-9247-a8a192aebbbe",
+            "name": "Launching New Agency ",
+            "list_id": "a6e19cc6-b2f2-4073-8762-ae14b937d703",
+            "template_id": "32d26f75-e6c3-4839-b784-8139a1232538",
+            "smtp_ids": [
+                "bb026879-9c1c-4c67-80d0-3cf296ee7aae"
+            ],
+            "status": "Completed",
+            "sent": 15,
+            "failed": 0,
+            "total": 15,
+            "scheduled_time": "Immediate",
+            "errors": []
+        }
+    ]
+}
